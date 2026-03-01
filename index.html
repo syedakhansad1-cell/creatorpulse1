@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Pulse | Advanced Trend Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-bolt-lightning text-gradient"></i>
+                <h2>Creator<span>Pulse</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-magnifying-glass-chart"></i> Topic Analyzer</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-tags"></i> Smart SEO Kit</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-rocket"></i> Early Alerts</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-earth-americas"></i> Regional Trends</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-bookmark"></i> Saved Ideas</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar">
+                </div>
+                <div class="user-info">
+                    <p class="name">Pro Creator</p>
+                    <p class="tier">Premium Plan</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search trends, niches, keywords...">
+                </div>
+                <div class="header-actions">
+                    <div class="regional-filter glass-panel">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <select id="regionSelect">
+                            <option value="global">Global Trends</option>
+                            <option value="pakistan">Pakistan</option>
+                            <option value="india">India</option>
+                            <option value="us">United States</option>
+                        </select>
+                    </div>
+                    <button class="icon-btn glass-panel"><i class="fa-regular fa-bell"></i><span
+                            class="badge">3</span></button>
+                    <button class="icon-btn glass-panel"><i class="fa-solid fa-gear"></i></button>
+                </div>
+            </header>
+
+            <div class="content-grid">
+                <!-- Topic Analyzer Section -->
+                <section class="analyzer-section glass-panel">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-wand-magic-sparkles text-gradient"></i> Topic Viral Analyzer</h2>
+                        <p>Enter any topic to calculate its virality potential and competition score.</p>
+                    </div>
+
+                    <div class="analyzer-input-group">
+                        <input type="text" id="topicInput"
+                            placeholder="e.g., AI Video Generators, Travel Vlogs in Skardu...">
+                        <button id="analyzeBtn" class="btn-primary">Analyze Topic</button>
+                    </div>
+
+                    <div id="analyzerResults" class="analyzer-results hidden">
+                        <div class="score-card">
+                            <div class="score-circle">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg" d="M18 2.0845
+                                        a 15.9155 15.9155 0 0 1 0 31.831
+                                        a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" id="scoreCirclePath" stroke-dasharray="0, 100" d="M18 2.0845
+                                        a 15.9155 15.9155 0 0 1 0 31.831
+                                        a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="20.35" class="percentage" id="scoreText">0%</text>
+                                </svg>
+                            </div>
+                            <div class="score-details">
+                                <h3 id="resultTopicName">AI Tools</h3>
+                                <div class="badge-group">
+                                    <span class="status-badge high-potential"><i class="fa-solid fa-fire"></i> High
+                                        Potential</span>
+                                    <span class="status-badge medium-competition">Medium Competition</span>
+                                </div>
+                                <p class="recommendation" id="topicRecommendation">This topic is rapidly gaining
+                                    traction. Ideal for explainer videos or top 10 lists.</p>
+
+                                <!-- NEW TIPS SECTION -->
+                                <div class="pro-tips-section glass-panel">
+                                    <h4><i class="fa-solid fa-lightbulb text-warning"></i> Pro Tips to Go Viral</h4>
+                                    <ul id="proTipsList" class="tips-list">
+                                        <!-- Populated via JS -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- NEW: Smart SEO Kit (Independent Section) -->
+                <section class="seo-kit-section analyzer-section glass-panel mt-4">
+                    <div class="section-header flex-between" style="margin-bottom: 24px;">
+                        <h2 style="display:flex; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <span><i class="fa-solid fa-rocket text-accent"></i> Smart SEO Kit</span>
+                        </h2>
+                    </div>
+                    <p class="subtitle" style="margin-bottom: 24px;">Enter your video topic and get seo magic ✨</p>
+
+                    <div class="analyzer-input-group">
+                        <input type="text" id="seoInput" placeholder="e.g., Faceless YouTube Channel, Tech Reviews...">
+                        <button id="generateSeoBtn" class="btn-primary">Generate Tags & Hooks</button>
+                    </div>
+
+                    <div id="seoKitResults" class="seo-kit hidden mt-4">
+                        <div class="section-header flex-between">
+                            <h3>Results</h3>
+                            <button id="copyAllSeoBtn" class="btn-text"><i class="fa-regular fa-copy"></i> Copy
+                                All</button>
+                        </div>
+
+                        <div class="seo-grid">
+                            <!-- Hook Library -->
+                            <div class="seo-card glass-panel">
+                                <h4><i class="fa-solid fa-fish-fins"></i> Hook Library (First 3 Secs)</h4>
+                                <ul id="hookList" class="seo-list">
+                                    <!-- Populated via JS -->
+                                </ul>
+                            </div>
+
+                            <!-- Caption Templates -->
+                            <div class="seo-card glass-panel">
+                                <h4><i class="fa-solid fa-pen-nib"></i> Click-Worthy AI Caption</h4>
+                                <div class="caption-box">
+                                    <p id="captionText">Loading caption...</p>
+                                    <button class="action-btn copy-btn" data-target="captionText"><i
+                                            class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Auto-Hashtags -->
+                            <div class="seo-card glass-panel full-width">
+                                <div class="flex-between" style="margin-bottom: 16px; flex-wrap:wrap; gap:16px;">
+                                    <h4 style="margin-bottom: 0;"><i class="fa-solid fa-hashtag"></i> Tag Strategy: Mix
+                                        of high-volume (Million+ posts) aur low-competition hashtags.</h4>
+                                    <div style="display:flex; gap:12px; font-size:0.8rem; color:var(--text-muted);">
+                                        <span style="display:flex; align-items:center; gap:6px;">
+                                            <span
+                                                style="width:10px; height:10px; border-radius:50%; background:var(--accent-secondary);"></span>
+                                            High Competition
+                                        </span>
+                                        <span style="display:flex; align-items:center; gap:6px;">
+                                            <span
+                                                style="width:10px; height:10px; border-radius:50%; background:var(--success);"></span>
+                                            Low Competition
+                                        </span>
+                                    </div>
+                                </div>
+                                <div id="hashtagList" class="tag-cloud">
+                                    <!-- Populated via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NEW: Chrome Extension Promo Section -->
+                <section class="extension-promo-section analyzer-section glass-panel mt-4"
+                    style="margin-bottom: 32px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1)); border: 1px solid var(--accent-primary);">
+                    <div class="flex-between" style="align-items: center; flex-wrap: wrap; gap: 24px;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <div class="badge"
+                                style="position:static; display:inline-block; margin-bottom:12px; padding:4px 10px; border-radius:20px; font-size:0.75rem; background:var(--accent-secondary); color:white;">
+                                New Feature!</div>
+                            <h2 style="font-size: 1.8rem; margin-bottom: 12px;"><i
+                                    class="fa-solid fa-users-viewfinder text-accent"></i> SpyGlass Extension</h2>
+                            <p
+                                style="color: var(--text-muted); font-size: 1rem; margin-bottom: 24px; line-height: 1.6;">
+                                Stop pasting links manually! Install our <strong>"CreatorPulse SpyGlass"</strong> Chrome
+                                Extension. Just visit any competitor's <strong>Instagram, YouTube, TikTok, or
+                                    Facebook</strong> page and we'll automatically pop open a
+                                side panel showing their <em>Top Viral Content</em>, engagement rates, and hidden
+                                hashtags—instantly.
+                            </p>
+                            <button class="btn-primary" style="gap: 10px;"><i class="fa-brands fa-chrome"></i> Add to
+                                Chrome (Free)</button>
+                        </div>
+                        <div style="flex: 1; min-width: 300px; display: flex; justify-content: center;">
+                            <div
+                                style="width: 100%; max-width: 350px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; display:flex; flex-direction:column; gap:16px;">
+                                <div style="display:flex; gap:12px; align-items:center;">
+                                    <div
+                                        style="width:40px; height:40px; border-radius:50%; background:linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); display:flex; justify-content:center; align-items:center;">
+                                        <i class="fa-solid fa-user text-main"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight:600; font-size:0.9rem;">@competitor_page</div>
+                                        <div style="font-size:0.7rem; color:var(--text-muted);">1.2M Followers</div>
+                                    </div>
+                                    <div
+                                        style="margin-left:auto; background:var(--success-bg); color:var(--success); border:1px solid rgba(16,185,129,0.3); padding:4px 8px; border-radius:8px; font-size:0.7rem;">
+                                        <i class="fa-solid fa-fire"></i> Viral Alert
+                                    </div>
+                                </div>
+                                <div
+                                    style="height: 120px; border-radius: 8px; background:url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=400&auto=format&fit=crop') center/cover; position:relative;">
+                                    <div
+                                        style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.8), transparent); border-radius:8px;">
+                                    </div>
+                                    <div
+                                        style="position:absolute; bottom:10px; left:10px; color:white; font-size:0.8rem; font-weight:600;">
+                                        <i class="fa-solid fa-play"></i> 4.5M Views
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="two-col-grid">
+                    <!-- Early-Stage Alerts (Underground Trends) -->
+                    <section class="alerts-section glass-panel">
+                        <div class="section-header flex-between">
+                            <h2><i class="fa-solid fa-radar text-accent"></i> Underground Trends</h2>
+                            <span class="pulse-indicator">Live</span>
+                        </div>
+                        <p class="subtitle">Emerging topics before they hit mainstream.</p>
+
+                        <div class="trend-list" id="undergroundList">
+                            <!-- Populated via JS -->
+                        </div>
+                    </section>
+
+                    <!-- Top Performing Topics (Regional) -->
+                    <section class="top-trends-section glass-panel">
+                        <div class="section-header flex-between">
+                            <h2><i class="fa-solid fa-arrow-trend-up text-success"></i> Top in <span
+                                    id="displayRegion">Global</span></h2>
+                            <button class="btn-text">View All</button>
+                        </div>
+                        <p class="subtitle">What's currently dominating the algorithm.</p>
+
+                        <div class="trend-list" id="regionalList">
+                            <!-- Populated via JS -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Template for Trend Items -->
+    <template id="trendItemTemplate">
+        <div class="trend-item">
+            <div class="trend-icon">
+                <i class="fa-solid fa-hashtag"></i>
+            </div>
+            <div class="trend-info">
+                <h4 class="trend-title">Placeholder</h4>
+                <div class="trend-meta">
+                    <span class="views"><i class="fa-regular fa-eye"></i> <span class="view-count">0</span> views</span>
+                    <span class="growth positive"><i class="fa-solid fa-arrow-up"></i> <span
+                            class="growth-pct">0</span>%</span>
+                </div>
+            </div>
+            <button class="action-btn"><i class="fa-regular fa-bookmark"></i></button>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
